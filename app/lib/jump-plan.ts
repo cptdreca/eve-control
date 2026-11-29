@@ -10,5 +10,5 @@ export function calculate(ship:Ship,systems:System[],jdc:number,jfc:number,jf:nu
  const problems=[restriction(from),restriction(to)];if(from.id===to.id)problems.push('Start und Ziel sind identisch');if(to.security>=.45)problems.push('Kein Cyno-Zielsprung in Highsec');if(from.security>=.45&&![902,898].includes(ship.groupId))problems.push('Dieser Schiffstyp ist nicht für Highsec ausgelegt');if(distance>range+1e-9)problems.push('Außerhalb der Sprungreichweite');
  const fuel=Math.ceil(distance*rate),volume=fuel*ship.fuelVolume;if(volume>ship.fuelBay)problems.push('Treibstoff für diesen Sprung überschreitet den Fuel Bay');
  return {from:from.name,to:to.name,distance,fuel,volume,problems:[...new Set(problems.filter(Boolean))]};});
- return {range,legs,valid:legs.every(l=>!l.problems.length),distance:legs.reduce((a,l)=>a+l.distance,0),fuel:legs.reduce((a,l)=>a+l.fuel,0),volume:legs.reduce((a,l)=>a+l.volume,0),refuel:legs.reduce((a,l)=>a+l.volume,0)>ship.fuelBay};
+ return {systems,range,legs,valid:legs.every(l=>!l.problems.length),distance:legs.reduce((a,l)=>a+l.distance,0),fuel:legs.reduce((a,l)=>a+l.fuel,0),volume:legs.reduce((a,l)=>a+l.volume,0),refuel:legs.reduce((a,l)=>a+l.volume,0)>ship.fuelBay};
 }
