@@ -1,0 +1,9 @@
+'use client';
+import {useId,useState} from 'react';
+import systems from '../lib/eve-system-names.json';
+export default function SystemInput({label,value,onChange,required=false}:{label:string;value:string;onChange:(value:string)=>void;required?:boolean}){
+ const id=useId(),[open,setOpen]=useState(false),[active,setActive]=useState(-1);
+ const query=value.trim().toLowerCase();const matches=systems.filter(s=>s.toLowerCase().includes(query)).sort((a,b)=>Number(b.toLowerCase().startsWith(query))-Number(a.toLowerCase().startsWith(query))).slice(0,40);
+ function choose(name:string){onChange(name);setOpen(false);setActive(-1);}
+ return <div className="system-picker"><label htmlFor={id}>{label}</label><input id={id} role="combobox" aria-autocomplete="list" aria-expanded={open} aria-controls={id+'-list'} aria-activedescendant={open&&active>=0?id+'-'+active:undefined} autoComplete="off" required={required} maxLength={100} value={value} placeholder="Systemname beginnen…" onFocus={()=>setOpen(true)} onBlur={()=>{setOpen(false);setActive(-1);}} onChange={e=>{onChange(e.target.value);setOpen(true);setActive(-1);}} onKeyDown={e=>{if(e.key==='ArrowDown'){e.preventDefault();setOpen(true);setActive(i=>Math.min(i+1,matches.length-1));}else if(e.key==='ArrowUp'){e.preventDefault();setActive(i=>Math.max(0,i-1));}else if(e.key==='Escape'){setOpen(false);}else if(e.key==='Enter'&&open){e.preventDefault();if(matches.length)choose(matches[active<0?0:active]);}}}/>{open&&<div className="system-options" id={id+'-list'} role="listbox" aria-label={label}>{matches.map((name,i)=><div key={name} id={id+'-'+i} role="option" aria-selected={active===i} className={active===i?'active':''} onMouseDown={e=>e.preventDefault()} onClick={()=>choose(name)}>{name}</div>)}{!matches.length&&<p role="status">Kein passendes System gefunden.</p>}<small>Bis zu 40 Treffer · weiter tippen zum Eingrenzen</small></div>}</div>;
+}

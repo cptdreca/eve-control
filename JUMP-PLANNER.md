@@ -11,3 +11,4 @@ Manuell festgelegte Route, keine automatische Wegsuche. Ungültige Abschnitte (R
 Geändert: app/page.tsx, app/cockpit.css, public/service-worker.js; neu: app/sprungplaner/page.tsx, app/api/jump-plan/route.ts, app/lib/jump-plan.ts, app/lib/jump-ships.json, tests/jump-plan.test.mjs. Desktop 1.9.0: main.cjs sowie Versionsdateien; isoliertes separates Planerfenster.
 
 Prüfung: `node --test tests/jump-plan.test.mjs`, TypeScript-Prüfung und Produktionsbuild. Echte ESI-Probe: Rhea, Skills V, Jita → Tama: 7,073181606 LY, 17.683 Nitrogen Isotopes, 530,49 m³. Desktop-Tests: 42 erfolgreich. Lokale HTTP-Vorschau erreichbar; integrierte Browserprüfung wegen net::ERR_FAILED nicht möglich.
+Systemauswahl: 8.490 ESI-Systeme (Universums-Liste am 2026-11-29 abgeglichen). Start, Ziel und einzelne Zwischenstopps bieten eine gefilterte Vorschlagsliste mit Tastaturbedienung. Vorhandene gespeicherte Routen bleiben lesbar. Neu: SystemInput.tsx und eve-system-names.json.
