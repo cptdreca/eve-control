@@ -1,3 +1,5 @@
+import universe from '../../lib/jump-universe.json';
+import {findJumpRoute} from '../../lib/auto-jump';
 import catalog from '../../lib/jump-ships.json';
 import {calculate,type System} from '../../lib/jump-plan';
 const BASE='https://esi.evetech.net/latest';
@@ -5,6 +7,8 @@ async function esi<T>(path:string,body?:string){const r=await fetch(BASE+path,{m
 export async function POST(request:Request){try{
  const text=await request.text();if(text.length>5000)return Response.json({error:'Route zu groß.'},{status:400});const b=JSON.parse(text);const ship=catalog.ships.find(s=>s.id===b.shipId);
  if(!ship||!Array.isArray(b.systems)||b.systems.length<2||b.systems.length>20||b.systems.some((s:unknown)=>typeof s!=='string'||!s.trim()||s.length>100)||[b.jdc,b.jfc,b.jf].some(v=>!Number.isInteger(v)||v<0||v>5))return Response.json({error:'Bitte Schiff, Skills und 2 bis 20 gültige Systemnamen angeben.'},{status:400});
+ if(b.automatic!==undefined&&typeof b.automatic!=='boolean')return Response.json({error:'Ungültiger Routenmodus.'},{status:400});
+ if(b.automatic){if(b.systems.length!==2)return Response.json({error:'Automatische Route benötigt nur Start und Ziel.'},{status:400});const route=findJumpRoute(ship,universe.systems,b.systems[0],b.systems[1],b.jdc,b.jfc,b.jf);return Response.json({...calculate(ship,route,b.jdc,b.jfc,b.jf),ship,updated:catalog.updated,automatic:true,mapRelease:universe.release});}
  const names:string[]=b.systems.map((s:string)=>s.trim());const ids=await esi<{systems?:{id:number;name:string}[]}>('/universe/ids/?language=en',JSON.stringify([...new Set(names)]));
  const mapped=names.map(name=>{const hit=ids.systems?.find((s:{name:string;id:number})=>s.name.toLowerCase()===name.toLowerCase());if(!hit)throw Error('Sonnensystem nicht gefunden: '+name);return hit;});
  const unique=[...new Map<number,{id:number;name:string}>(mapped.map((s:{id:number;name:string})=>[s.id,s])).values()];const data=new Map<number,System>();

@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {findJumpRoute} from '../app/lib/auto-jump.ts';
+import {LIGHT_YEAR,calculate} from '../app/lib/jump-plan.ts';
+const ship={id:1,name:'Test',range:5,consumption:100,jfBonus:0,fuelVolume:.03,fuelBay:12000,groupId:902};
+const sys=(i,x,y=0,security=.1,region=10000002)=>({id:30000000+i,name:'S'+i,security,region,position:{x:x*LIGHT_YEAR,y:y*LIGHT_YEAR,z:0}});
+test('chooses direct route where possible, includes exact range boundary',()=>{const s=[sys(1,0),sys(2,2),sys(3,5)];assert.deepEqual(findJumpRoute(ship,s,'S1','S3',0,0,0).map(s=>s.name),['S1','S3']);});
+test('finds shortest jump count including detour away from destination',()=>{const s=[sys(1,0),sys(2,0,5),sys(3,5,5),sys(4,10,5),sys(5,10,0)];const r=findJumpRoute(ship,s,'S1','S5',0,0,0);assert.equal(r.length,5);assert.equal(calculate(ship,r,0,0,0).valid,true);});
+test('never routes through highsec or excluded region',()=>{for(const middle of [sys(2,5,0,.8),sys(2,5,0,.1,10000070)])assert.throws(()=>findJumpRoute(ship,[sys(1,0),middle,sys(3,10)],'S1','S3',0,0,0),/Keine durchgehende/);});
+test('rejects invalid endpoints and unknown names',()=>{const s=[sys(1,0),sys(2,1,0,.9)];assert.throws(()=>findJumpRoute(ship,s,'S1','S2',5,5,5),/Highsec/);assert.throws(()=>findJumpRoute(ship,s,'S1','S1',5,5,5),/identisch/);assert.throws(()=>findJumpRoute(ship,s,'missing','S1',5,5,5),/nicht im/);});
+test('skills increase reachable distance and fuel bay restricts route',()=>{const s=[sys(1,0),sys(2,9)];assert.throws(()=>findJumpRoute(ship,s,'S1','S2',0,0,0));assert.equal(findJumpRoute(ship,s,'S1','S2',5,0,0).length,2);assert.throws(()=>findJumpRoute({...ship,fuelBay:1},s,'S1','S2',5,0,0));});

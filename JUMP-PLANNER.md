@@ -12,3 +12,5 @@ Geändert: app/page.tsx, app/cockpit.css, public/service-worker.js; neu: app/spr
 
 Prüfung: `node --test tests/jump-plan.test.mjs`, TypeScript-Prüfung und Produktionsbuild. Echte ESI-Probe: Rhea, Skills V, Jita → Tama: 7,073181606 LY, 17.683 Nitrogen Isotopes, 530,49 m³. Desktop-Tests: 42 erfolgreich. Lokale HTTP-Vorschau erreichbar; integrierte Browserprüfung wegen net::ERR_FAILED nicht möglich.
 Systemauswahl: 8.490 ESI-Systeme (Universums-Liste am 2026-11-29 abgeglichen). Start, Ziel und einzelne Zwischenstopps bieten eine gefilterte Vorschlagsliste mit Tastaturbedienung. Vorhandene gespeicherte Routen bleiben lesbar. Neu: SystemInput.tsx und eve-system-names.json.
+
+Automatik: standardmäßig aktiv; nur Start und Ziel. Breitensuche mit räumlichem Index minimiert die Sprungzahl unter Reichweiten-, Fuel-Bay- und Systembeschränkungen. Keine Gates, keine Cyno- oder Sicherheitsgarantie, keine Fuel-Optimierung. Offizielle SDE-Quelle: https://sde.evetech.net/tranquility/ (Release 20261127T110709Z). app/lib/jump-universe.json enthält 8490 Systeme mit Koordinaten; app/lib/auto-jump.ts berechnet die Route. Manuelle Planung und alte gespeicherte Routen bleiben erhalten.
