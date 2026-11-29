@@ -1,0 +1,10 @@
+'use client';
+import {useState} from 'react';
+import RouteMap from './RouteMap';
+import type {calculate} from '../lib/jump-plan';
+export default function DotlanMap({route}:{route:ReturnType<typeof calculate>}){
+ const [view,setView]=useState<'dotlan'|'local'>('dotlan');
+ const names=route.systems.map(s=>s.name.replaceAll(' ','_'));
+ const url='https://evemaps.dotlan.net/svg/Universe.svg?path='+names.map(encodeURIComponent).join('::');
+ return <section className="dotlan-route" aria-label="DOTLAN Routenkarte"><h3>Routenkarte · DOTLAN</h3><div className="jump-actions"><button type="button" aria-pressed={view==='dotlan'} onClick={()=>setView('dotlan')}>DOTLAN-Karte</button><button type="button" aria-pressed={view==='local'} onClick={()=>setView('local')}>Eigene Kartenansicht</button><a href={url} target="_blank" rel="noopener noreferrer" className="install-app">Bei DOTLAN öffnen</a></div>{view==='dotlan'?<><p className="jump-note">Originalkarte von <a href="https://evemaps.dotlan.net/" target="_blank" rel="noopener noreferrer">DOTLAN EveMaps</a> mit allen Zwischenstopps in deiner Flugreihenfolge. Die Karte wird direkt von DOTLAN geladen; dafür werden die Systemnamen der Route übermittelt.</p><div className="dotlan-frame-scroll"><iframe key={url} src={url} title="DOTLAN Universumskarte mit deiner Sprungroute" width="728" height="618" referrerPolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"/></div><p className="jump-note">Karte leer oder nicht bedienbar? Nutze „Bei DOTLAN öffnen“ oder „Eigene Kartenansicht“. Fuel und Reichweiten werden weiterhin von EVE-Control berechnet.</p><div className="route-map-stops" aria-label="Zwischenstopps in Flugreihenfolge">{route.systems.map((s,i)=><a className="install-app" key={i} href={'https://evemaps.dotlan.net/system/'+encodeURIComponent(s.name.replaceAll(' ','_'))} target="_blank" rel="noopener noreferrer">{i} · {s.name}{i===0?' · Start':i===route.systems.length-1?' · Ziel':''}</a>)}</div></>:<RouteMap route={route}/>}</section>;
+}
