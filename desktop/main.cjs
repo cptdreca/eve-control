@@ -1,4 +1,4 @@
-const {app,BrowserWindow,Menu,shell,session,ipcMain}=require('electron');
+const {app,BrowserWindow,Menu,shell,session,ipcMain,dialog}=require('electron');
 const path=require('node:path');
 const {HOME,internal,external}=require('./navigation.cjs');
 let window,marketWindow;
@@ -17,7 +17,7 @@ if(!app.requestSingleInstanceLock()){app.quit();}else{
    if(typeof pilot!=='string'||pilot.length>100||/[\r\n]/.test(pilot))return {ok:false,error:'Ungültiger Charakter'};
    intel.open(pilot.trim());return {ok:true};
   });
-  Menu.setApplicationMenu(Menu.buildFromTemplate([{label:'EVE-Control',submenu:[{label:'Dashboard',click:()=>window.loadURL(HOME)},{label:'Intel-Alarm',accelerator:'CmdOrCtrl+I',click:()=>intel.open()},{label:'Neu laden',accelerator:'CmdOrCtrl+R',click:()=>window.loadURL(HOME)},{type:'separator'},{label:'Nach Updates suchen',click:()=>void updates.checkNow()},{label:'Neue Desktop-Version herunterladen',click:()=>shell.openExternal('https://github.com/cptdreca/eve-control/releases')},{role:'quit',label:'Beenden'}]},{label:'Ansicht',submenu:[{role:'zoomIn',label:'Vergrößern'},{role:'zoomOut',label:'Verkleinern'},{role:'resetZoom',label:'Originalgröße'},{role:'togglefullscreen',label:'Vollbild'}]}]));
+  Menu.setApplicationMenu(Menu.buildFromTemplate([{label:'EVE-Control',submenu:[{label:'Dashboard',click:()=>window.loadURL(HOME)},{label:'Intel-Alarm',accelerator:'CmdOrCtrl+I',click:()=>intel.open()},{label:'Neu laden',accelerator:'CmdOrCtrl+R',click:()=>window.loadURL(HOME)},{type:'separator'},{label:'Nach Updates suchen',click:()=>void updates.checkNow()},{label:'Neue Desktop-Version herunterladen',click:()=>shell.openExternal('https://github.com/cptdreca/eve-control/releases')},{label:'Copyright und Marken',click:()=>dialog.showMessageBox({type:'info',title:'EVE-Control · Copyright und Marken',message:'Inoffizielle Drittanbieter-Anwendung',detail:require('./legal-notice.cjs'),buttons:['Schließen']})},{role:'quit',label:'Beenden'}]},{label:'Ansicht',submenu:[{role:'zoomIn',label:'Vergrößern'},{role:'zoomOut',label:'Verkleinern'},{role:'resetZoom',label:'Originalgröße'},{role:'togglefullscreen',label:'Vollbild'}]}]));
   window.webContents.on('will-attach-webview',event=>event.preventDefault());
   window.webContents.on('will-navigate',(event,url)=>{if(!internal(url)){event.preventDefault();if(external(url))void shell.openExternal(url);}});
   window.webContents.on('will-redirect',(event,url)=>{if(!internal(url))event.preventDefault();});

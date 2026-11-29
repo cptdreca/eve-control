@@ -9,7 +9,7 @@ export default function Datenschutz() {
     </section>
     <section>
       <h2>Anmeldung und Speicherung</h2>
-      <p>Deine EVE-Anmeldung erfolgt direkt bei CCP. Passwörter werden von dieser App weder gesehen noch gespeichert. Die für erneute ESI-Abfragen erforderlichen Token werden verschlüsselt in einem sicheren, nur für diese Website zugänglichen Browser-Cookie gespeichert.</p>
+      <p>Deine EVE-Anmeldung erfolgt direkt bei EVE Online / Fenris Creations. Passwörter werden von dieser App weder gesehen noch gespeichert. Die für erneute ESI-Abfragen erforderlichen Token werden verschlüsselt in einem sicheren, nur für diese Website zugänglichen Browser-Cookie gespeichert.</p>
     </section>
     <section>
       <h2>Löschen deiner Daten</h2>
@@ -19,6 +19,6 @@ export default function Datenschutz() {
       <h2>Beta und Feedback</h2>
       <p>Die Feedbackfunktion öffnet die Teilen-Funktion deines Geräts beziehungsweise kopiert deinen Text. Die App speichert den Feedbacktext nicht selbst und fügt keine Charakter- oder Zugangsdaten hinzu.</p>
     </section>
-    <p className="legal-disclaimer">EVE Online und die zugehörigen Marken sind Eigentum von CCP hf. Dieses unabhängige Projekt ist nicht mit CCP hf. verbunden oder von CCP hf. unterstützt.</p>
+    <p className="legal-disclaimer">EVE-Control ist eine unabhängige, inoffizielle Drittanbieter-Anwendung. Es besteht keine Verbindung zu Fenris Creations; EVE-Control ist nicht von Fenris Creations genehmigt, empfohlen oder unterstützt. <a href="/rechtliche-hinweise">Copyright und Marken</a></p>
   </main>;
 }

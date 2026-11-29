@@ -1,6 +1,6 @@
 {
   "name": "eve-control-desktop",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "description": "EVE-Control Desktop für Windows und Linux",
   "private": true,
   "author": "cptdreca",
@@ -48,7 +48,8 @@
       "intel-sounds.cjs",
       "sound-preload.cjs",
       "sound-player.html",
-      "sound-player.js"
+      "sound-player.js",
+      "legal-notice.cjs"
     ],
     "win": {
       "target": "nsis",

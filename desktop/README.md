@@ -99,3 +99,11 @@ Die schematische Karte zeigt den aktuellen Standort und die von DOTLAN bestätig
 ### Wählbare Warntöne (1.8.0)
 Im Intel-Tool stehen Sonar, Doppel-Piep, Alarmimpuls, tiefer Warnton und Stumm zur Auswahl. Der Lautstärkeregler wirkt auf die erzeugten Warntöne. Mit dem Testknopf lässt sich die aktuelle Auswahl vor dem Speichern anhören. Speichern über Speichern & Alarm starten; zum Ändern einen laufenden Alarm zuerst stoppen. Die Töne werden lokal erzeugt und funktionieren auch bei geschlossenem Intel-Fenster, solange die Desktop-App läuft. Windows-Hinweise bleiben stumm, um doppelte Töne zu vermeiden. Maximal ein Warnton alle fünf Sekunden; Systemlautstärke und Audioausgabe gelten weiterhin.
 
+
+### Copyright und Marken
+
+EVE-Spielinhalte: © 2026 Fenris Creations (vormals CCP hf.). Alle Rechte vorbehalten. EVE, EVE Online, CCP sowie zugehörige Logos und Abbildungen sind Marken oder eingetragene Marken ihrer jeweiligen Rechteinhaber bei Fenris Creations.
+
+EVE-Control ist eine unabhängige, inoffizielle Drittanbieter-Anwendung. Es besteht keine Verbindung zu Fenris Creations; EVE-Control ist nicht von Fenris Creations genehmigt, empfohlen oder unterstützt.
+
+Entwicklerlizenz: https://developers.eveonline.com/license-agreement
