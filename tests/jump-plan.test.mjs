@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {calculate,LIGHT_YEAR} from '../app/lib/jump-plan.ts';
+const ship={id:1,name:'Test',range:5,consumption:10000,jfBonus:-10,fuelVolume:.03,fuelBay:12000,groupId:902};
+const sys=(id,x,security=.1,region=10000002)=>({id,name:String(id),security,region,position:{x:x*LIGHT_YEAR,y:0,z:0}});
+test('JDC V doubles range; JFC and JF reductions multiply',()=>{const r=calculate(ship,[sys(30000001,0),sys(30000002,10)],5,5,5);assert.equal(r.range,10);assert.equal(r.fuel,25000);assert.equal(r.volume,750);assert.equal(r.valid,true);});
+test('out of range, highsec target, identical systems and inaccessible regions are invalid',()=>{for(const target of [sys(30000002,10.01),sys(30000002,1,.45),sys(30000001,0),sys(31000001,1),sys(30000002,1,.1,10000070)])assert.equal(calculate(ship,[sys(30000001,0),target],5,5,5).valid,false);});
+test('rounds each leg up and sums per-leg fuel',()=>{const r=calculate(ship,[sys(30000001,0),sys(30000002,.0001),sys(30000003,.0002)],5,5,5);assert.equal(r.fuel,2);assert.equal(r.legs[0].fuel,1);});
+test('invalid skill levels rejected; no JF bonus for other hulls',()=>{assert.throws(()=>calculate(ship,[sys(30000001,0),sys(30000002,1)],6,5,5));assert.equal(calculate({...ship,jfBonus:0},[sys(30000001,0),sys(30000002,1)],5,5,5).fuel,5000);});
+test('highsec start allowed for JF but not capital; fuel bay checked',()=>{assert.equal(calculate(ship,[sys(30000001,0,.9),sys(30000002,1)],5,5,5).valid,true);assert.equal(calculate({...ship,groupId:485},[sys(30000001,0,.9),sys(30000002,1)],5,5,5).valid,false);assert.equal(calculate({...ship,fuelBay:1},[sys(30000001,0),sys(30000002,1)],5,5,5).valid,false);});
