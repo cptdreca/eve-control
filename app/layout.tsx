@@ -8,3 +8,5 @@ import './isk-goals.css';
 import './cockpit.css';
 
 import './omega.css';
+
+import './collapsible.css';
