@@ -6,3 +6,5 @@ export default function RootLayout({children}:Readonly<{children:React.ReactNode
 import './isk-goals.css';
 
 import './cockpit.css';
+
+import './omega.css';
