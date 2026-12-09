@@ -14,3 +14,8 @@ export const eveSessions = sqliteTable('eve_sessions', {
   createdAt: text('created_at').notNull().default(sql`CURRENT_TIMESTAMP`),
   updatedAt: text('updated_at').notNull().default(sql`CURRENT_TIMESTAMP`),
 });
+
+export const characterOmega = sqliteTable('character_omega', {
+  characterId: text('character_id').primaryKey(),
+  expiresOn: text('expires_on').notNull(),
+});

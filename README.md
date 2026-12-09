@@ -11,6 +11,7 @@ Dashboard für EVE Online mit Charakterübersicht, ISK-Zielen und Ratting-Tracke
 - Anmeldung über EVE SSO und Datenabruf über ESI.
 - Kopfgelder und ESS-Auszahlungen gemeinsam im ISK-Ziel und monatlichen Ratting-Tracker; Player Donations werden nicht als Ratting-Einnahmen gezählt.
 - Automatische Aktualisierung alle fünf Minuten bei geöffneter Ansicht.
+- Manuelle Omega-Ablaufdaten pro Charakter, dauerhaft in D1 gespeichert; Resttage mit Warnung ab 30 Tagen (gelb) bzw. 7 Tagen (rot). Das Datum gilt ab 00:00 UTC; ein abgelaufenes Datum bestätigt keinen Alpha-Status. Kein ESI-Abruf und keine automatische Verlängerung. Vor Bereitstellung die neue Migration aus `drizzle/` anwenden.
 - PLEX-Preisticker und mobile PWA-Oberfläche.
 
 ## Entwicklung
