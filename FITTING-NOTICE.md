@@ -1,6 +1,6 @@
 # Fitting engine and source
 
-The fitting calculator (FittingTool.tsx, fitting-calculate.ts, fitting-dataset.ts,
+The fitting calculator (FittingTool.tsx, FittingBrowser.tsx, FittingSlots.tsx, fitting-editor.ts, fitting-calculate.ts, fitting-dataset.ts,
 fitting.worker.ts and prepare-fitting-data.mjs) is distributed under
 GPL-3.0-or-later together with eve-fit-engine 0.2.38 by Capsuleers.app.
 The engine mirrors Pyfa's fitting semantics; preserve its copyright and NOTICE.

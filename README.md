@@ -18,6 +18,8 @@ Dashboard für EVE Online mit Charakterübersicht, ISK-Zielen und Ratting-Tracke
 
 Assets zeigt das persönliche Inventar des aktiven Charakters mit Suche, Mengen und verschachtelten Standorten. In Assets auf „Assets-Leseberechtigung freigeben“ klicken und den Charakter erneut anmelden. Die EVE-Developer-Anwendung muss `esi-assets.read_assets.v1` und `esi-skills.read_skills.v1` erlauben. Die Standard-Anmeldung bleibt unverändert; diese beiden Scopes werden über `/auth/eve?features=inventory` angefragt.
 
+Der Fitting-Workspace bietet einen Item-Browser mit Schiffen, Modulen, Munition, Drohnen und Implantaten, farbige Slotgruppen und eine separate Statistikspalte. Items anklicken zum Hinzufügen; einen belegten Slot auswählen zum Ersetzen oder Laden passender Munition. Assets sind nach Standort und Itemname sortiert und durch Standortüberschriften gruppiert.
+
 Das Fitting-Tool berechnet EFT-Importe mit `eve-fit-engine` 0.2.38 im Browser-Worker: DPS, EHP, Resistenzen, Reparatur, Cap, CPU/PG und Navigation. Skills: All V, All 0 oder aktive ESI-Skills. Modulzustände und aktive Drohnen sind einstellbar. EFT-Export und serverseitige Bibliothek (100 Fittings pro Charakter) sind enthalten. Der Rechner ist auch ohne Anmeldung unter `/fitting` verfügbar; die Bibliothek erfordert eine Charakterverbindung. Keine Flotten- oder externen Systemeffekte konfiguriert. Siehe [FITTING-NOTICE.md](FITTING-NOTICE.md) für Lizenz und Berechnungsgrenzen.
 
 `prebuild`/`predev` erzeugt Daten und Lizenzdateien aus dem gepinnten npm-Paket. Bei eigener Bereitstellung zusätzlich Migration `drizzle/0003_kind_silver_surfer.sql` anwenden.
