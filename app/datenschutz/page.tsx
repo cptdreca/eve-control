@@ -12,6 +12,7 @@ export default function Datenschutz() {
       <p>Deine EVE-Anmeldung erfolgt direkt bei EVE Online / Fenris Creations. Passwörter werden von dieser App weder gesehen noch gespeichert. Die für erneute ESI-Abfragen erforderlichen Token werden verschlüsselt in einem sicheren, nur für diese Website zugänglichen Browser-Cookie gespeichert.</p>
     </section>
     <section>
+      <h2>Assets und Fitting-Tool</h2><p>Assets und aktive Skills werden nach deiner Freigabe über ESI abgerufen. Assets werden nur während der Anzeige im Arbeitsspeicher gehalten. Fitting-Berechnungen laufen lokal auf deinem Gerät. Gespeicherte Fittings inklusive Modulzuständen werden pro Charakter serverseitig gespeichert und können in der Fitting-Bibliothek gelöscht werden.</p>
       <h2>Löschen deiner Daten</h2>
       <p>Mit „Charakter entfernen“ entfernst du den jeweiligen Charakter aus der Sitzung. Wenn du alle Charaktere entfernst, verbleibt keine aktive EVE-Sitzung in der App. Zugriffsrechte kannst du zusätzlich jederzeit in der Kontoverwaltung von EVE Online widerrufen.</p>
     </section>

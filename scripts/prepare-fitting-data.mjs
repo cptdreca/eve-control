@@ -1,0 +1,11 @@
+import {loadBundledDataset, BUNDLED_DATA_DIR} from 'eve-fit-engine/node';
+import {mkdir, writeFile, cp, readFile} from 'node:fs/promises';
+import {dirname, resolve} from 'node:path';
+const data = await loadBundledDataset();
+const manifest = JSON.parse(await readFile(resolve(BUNDLED_DATA_DIR, 'manifest.json'), 'utf8'));
+await mkdir('public/fitting-data', {recursive:true});
+await writeFile(`public/fitting-data/${data.version}.json`, JSON.stringify(data, (_key,value) => value instanceof Map ? Object.fromEntries(value) : value));
+await writeFile('app/lib/fitting-version.json', JSON.stringify({version:data.version,builtAt:manifest.builtAt,engine:'0.2.38'}));
+await mkdir('public/licenses', {recursive:true});
+for(const name of ['LICENSE','NOTICE']) await cp(resolve(dirname(BUNDLED_DATA_DIR),name),`public/licenses/eve-fit-engine-${name}.txt`);
+await cp(resolve(BUNDLED_DATA_DIR,'SDE-LICENSE.md'),'public/licenses/EVE-SDE-LICENSE.md');

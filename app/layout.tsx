@@ -10,3 +10,5 @@ import './cockpit.css';
 import './omega.css';
 
 import './collapsible.css';
+
+import './tools.css';

@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm';
-import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+import { integer, sqliteTable, text, primaryKey } from 'drizzle-orm/sqlite-core';
 
 export const iskGoals = sqliteTable('isk_goals', {
   owner: text('owner').primaryKey(),
@@ -19,3 +19,10 @@ export const characterOmega = sqliteTable('character_omega', {
   characterId: text('character_id').primaryKey(),
   expiresOn: text('expires_on').notNull(),
 });
+
+export const characterFits = sqliteTable('character_fits', {
+  characterId: text('character_id').notNull(),
+  id: text('id').notNull(),
+  name: text('name').notNull(),
+  payload: text('payload').notNull(),
+}, table => [primaryKey({columns: [table.characterId, table.id]})]);
