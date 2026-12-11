@@ -24,6 +24,14 @@ Das Fitting-Tool berechnet EFT-Importe mit `eve-fit-engine` 0.2.38 im Browser-Wo
 
 `prebuild`/`predev` erzeugt Daten und Lizenzdateien aus dem gepinnten npm-Paket. Bei eigener Bereitstellung zusätzlich Migration `drizzle/0003_kind_silver_surfer.sql` anwenden.
 
+## Tank-Simulation
+
+Unter „Tank-Simulation“ Angreifer und Ziel aus berechneten Tabs wählen. Einstellbar: 1–50 identische Angreifer, Entfernung, Zielgeschwindigkeit/Signatur, Transversal-Anteil, Dauer und synchronisierte Salven oder gemittelter Dauerschaden. Das Beispiel lädt Thunderchild und Jaguar in zwei neue Tabs.
+
+Die GPL-Simulation nutzt Pyfas Missile-/Vorton- und Turret-Anwendungsmathematik (Referenz: pyfa-org/Pyfa, `graphs/data/fitDamageStats/calc/application.py`, Commit `42df937597d87c5a63dafae943c8d2b96846893d`). Vorton-Anwendung liest die finalen Modulattribute 653/654/1353; die als Turret klassifizierten Engine-Breakdowns werden dafür ausdrücklich korrigiert. Der gewählte Gegner wird pro Schuss einmal getroffen, ohne Chain-DPS auf dasselbe Ziel zu addieren.
+
+Zeitmodell: 0,1-s-Schritte, typed resist damage with shield/armor/hull spillover, non-linear shield/cap recharge, local module activation/repair costs and cycles, reloads, and target module shutdown on capacitor failure. Fixed geometry, unlimited attacker cap/ammo, deterministic mean application per volley, no random hit rolls/heat/remote effects or dynamic RAH/bleed. The UI lists the model assumptions; results are estimates, not exact combat predictions.
+
 ## Entwicklung
 
 Node.js ab 22.13.0 verwenden. Abhängigkeiten mit `npm ci` installieren und die Entwicklung mit `npm run dev` starten. `npm run build` erstellt den Build; `npm run lint` prüft den Code.

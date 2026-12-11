@@ -27,6 +27,7 @@ export function FittingTool({characterId,name,fleetSources=[],onSnapshot,initial
  useEffect(()=>{if(result)void calculate();},[fleetKey]);
  const worker=useRef<{cancel:()=>void}|null>(null),requestId=useRef(0),timer=useRef<ReturnType<typeof setTimeout>|null>(null);
  useEffect(()=>()=>{requestId.current++;worker.current?.cancel();if(timer.current)clearTimeout(timer.current);},[]);
+ useEffect(()=>{if(initialPayload)void calculate();},[]);
  const endpoint=`/api/fit-library?characterId=${characterId}`;
  async function loadLibrary(){setLibraryBusy(true);try{const r=await fetch(endpoint,{cache:'no-store'});const d=await r.json() as {fits:Saved[];error:string};if(!r.ok)throw Error(d.error);setLibrary(d.fits);return true;}catch(e){setNotice(e instanceof Error?e.message:'Bibliothek nicht verfügbar.');return false;}finally{setLibraryBusy(false);}}
  function stop(){requestId.current++;worker.current?.cancel();worker.current=null;if(timer.current)clearTimeout(timer.current);setBusy(false);}
@@ -88,7 +89,7 @@ export function FittingTool({characterId,name,fleetSources=[],onSnapshot,initial
 
  </>:<p>Die Werte erscheinen nach der Berechnung.</p>}
  </aside></div>
- <p className="tool-footnote">Engine eve-fit-engine {meta.engine} · SDE vom {meta.builtAt.slice(0,10)}. Command-Burst-Flottenboosts aus markierten Tabs werden innerhalb ihrer Reichweite angenommen. Keine Wurmloch-, Remote-Reparatur- oder Kampfsimulation; keine Garantie identischer Ergebnisse mit jeder Pyfa-Version. DPS bezeichnet theoretischen Schaden, keine Zielanwendung.</p><p className="tool-footnote"><a href="https://github.com/capsuleers-app/capsuleers.fitting-engine">Engine-Quellcode (GPL-3.0-or-later)</a> · <a href="/licenses/eve-fit-engine-LICENSE.txt">Lizenz</a> · <a href="/licenses/eve-fit-engine-NOTICE.txt">Urheberhinweise / Pyfa</a> · <a href="/licenses/EVE-SDE-LICENSE.md">EVE-Datenlizenz</a> · <a href="https://github.com/cptdreca/eve-control">EVE-Control-Quellcode</a></p>
+ <p className="tool-footnote">Engine eve-fit-engine {meta.engine} · SDE vom {meta.builtAt.slice(0,10)}. Command-Burst-Flottenboosts aus markierten Tabs werden innerhalb ihrer Reichweite angenommen. Separate Tank-Simulation oben für feste Szenarien; keine Wurmloch- oder Remote-Reparatureffekte; keine Garantie identischer Ergebnisse mit jeder Pyfa-Version. DPS bezeichnet theoretischen Schaden, keine Zielanwendung.</p><p className="tool-footnote"><a href="https://github.com/capsuleers-app/capsuleers.fitting-engine">Engine-Quellcode (GPL-3.0-or-later)</a> · <a href="/licenses/eve-fit-engine-LICENSE.txt">Lizenz</a> · <a href="/licenses/eve-fit-engine-NOTICE.txt">Urheberhinweise / Pyfa</a> · <a href="/licenses/EVE-SDE-LICENSE.md">EVE-Datenlizenz</a> · <a href="https://github.com/cptdreca/eve-control">EVE-Control-Quellcode</a></p>
 
  </section>;
 }
