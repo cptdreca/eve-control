@@ -7,7 +7,7 @@ export type SlotTarget={slot:SlotType;position:number};
 export function editorPayload(source:Fit,ds:FittingDataset){
  const fit=structuredClone(source);const states:Record<string,ModuleState>={};
  for(const slot of slotOrder)fit.modules.filter(m=>m.slotType===slot).sort((a,b)=>a.position-b.position).forEach((m,i)=>{m.position=i;states[`${slot}:${i}`]=m.state;});
- return {eft:formatEft(fit,ds),states,drones:Object.fromEntries(fit.drones.map(d=>[d.typeID,d.countActive]))};
+ return {eft:formatEft(fit,ds),states,drones:Object.fromEntries(fit.drones.map(d=>[d.typeID,d.countActive])),boosterEffects:Object.fromEntries(fit.boosters.map(b=>[b.typeID,b.activeSideEffects]))};
 }
 export function fitItem(source:Fit,type:SdeType,bucket:TypeBucket,ds:FittingDataset,target:SlotTarget|null,count=1):Fit{
  const fit=structuredClone(source);const id=crypto.randomUUID();
@@ -20,6 +20,8 @@ export function fitItem(source:Fit,type:SdeType,bucket:TypeBucket,ds:FittingData
   const existing=fit.drones.find(d=>d.typeID===type.id);if(existing)existing.countTotal+=count;else fit.drones.push({id,typeID:type.id,countTotal:count,countActive:0});return fit;
  }
  if(bucket==='implants'){
+  const boosterSlot=type.attributes.find(a=>a.id===1087)?.v;
+  if(boosterSlot){fit.boosters=fit.boosters.filter(b=>b.slot!==boosterSlot);fit.boosters.push({id,typeID:type.id,slot:boosterSlot,activeSideEffects:[]});return fit;}
   const implantSlot=type.attributes.find(a=>a.id===331)?.v;
   if(!implantSlot)throw Error('Dieses Item ist kein Implantat. Booster können über EFT importiert werden.');
   fit.implants=fit.implants.filter(i=>i.slot!==implantSlot);fit.implants.push({id,typeID:type.id,slot:implantSlot});return fit;
