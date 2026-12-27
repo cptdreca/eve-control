@@ -12,3 +12,4 @@ import './omega.css';
 import './collapsible.css';
 
 import './tools.css';
+import './mobile-compact.css';
