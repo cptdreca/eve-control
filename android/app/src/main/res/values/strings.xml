@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">EVE Control</string>
+    <color name="background">#080c12</color>
+    <string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://app.eve-control.de\"}}]</string>
+</resources>
