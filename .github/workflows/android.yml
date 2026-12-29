@@ -25,6 +25,8 @@ jobs:
       - run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
       - run: gradle --no-daemon assembleRelease lintRelease
         working-directory: android
+      - run: python3 verify_manifest.py app/build/intermediates/merged_manifests/release/processReleaseManifest/AndroidManifest.xml
+        working-directory: android
       - uses: actions/upload-artifact@v4
         with:
           name: EVE-Control-Android-unsigned

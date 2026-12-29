@@ -32,3 +32,7 @@ APK auf dem Android-Gerät öffnen, für diese Quelle bei Bedarf „Unbekannte A
 Manuelle Geräteprüfung: Start, EVE-Login und Rückkehr, Charakterwechsel, Fitting-Worker, Assets, Zurück-Navigation, externe Links, Neustart und Offline-Verhalten. Es wird keine bereits erfolgte Geräteprüfung behauptet. Ohne erfolgreiche Domain-Verknüpfung oder TWA-Unterstützung kann eine Browserleiste angezeigt werden.
 
 EVE Control ist eine inoffizielle Drittanbieter-Anwendung. Spielinhalte und Marken gehören ihren jeweiligen Rechteinhabern. Android Browser Helper und AndroidX-Komponenten stehen unter ihren jeweiligen Open-Source-Lizenzen.
+
+## Android 1.0.1
+
+Behebt einen Startabsturz: Android Browser Helper 2.7.4 aktiviert/deaktiviert beim Start `ManageDataLauncherActivity`. Diese Komponente und ihre Site-Settings-Metadaten müssen im Manifest vorhanden sein. `verify_manifest.py` prüft das zusammengeführte Release-Manifest als Regressionstest. Mit demselben Schlüssel und höherem versionCode als Update über 1.0.0 installieren.
