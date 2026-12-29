@@ -1,4 +1,4 @@
-const CACHE_NAME = 'eve-character-control-v36';
+const CACHE_NAME = 'eve-character-control-v37';
 const OFFLINE_URL = '/';
 const CORE = ['/manifest.json', '/icons/fleet-v1-192.png', '/icons/fleet-v1-512.png'];
 

@@ -13,3 +13,5 @@ import './collapsible.css';
 
 import './tools.css';
 import './mobile-compact.css';
+
+import './wallet.css';
